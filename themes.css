@@ -1,0 +1,17 @@
+:root[data-theme="dark"] {
+  --bg: #05060a;
+  --fg: #e8ecff;
+  --accent: #8ab4ff;
+  --card: rgba(20, 26, 45, 0.55);
+  --border: rgba(138, 180, 255, 0.25);
+  --glow: rgba(138, 180, 255, 0.55);
+}
+
+:root[data-theme="light"] {
+  --bg: #eaf4ff;
+  --fg: #22303f;
+  --accent: #ff7ab6;
+  --card: rgba(255, 255, 255, 0.75);
+  --border: rgba(255, 122, 182, 0.35);
+  --glow: rgba(255, 122, 182, 0.55);
+}

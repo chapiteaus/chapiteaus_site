@@ -1,0 +1,34 @@
+(function () {
+  const PASS = 'qwertyasdf';
+  const input = document.getElementById('safe-input');
+  const btn = document.getElementById('safe-btn');
+  const msg = document.getElementById('safe-msg');
+  const dial = document.getElementById('safe-dial');
+
+  let dialRotation = 0;
+
+  function tryOpen() {
+    if (input.value.trim().toLowerCase() === PASS) {
+      dialRotation += 720;
+      dial.style.transform = `rotate(${dialRotation}deg)`;
+
+      msg.textContent = 'открыто';
+      msg.className = 'safe-hint ok';
+
+      setTimeout(() => {
+        window.open('https://t.me/protestantFR', '_blank');
+      }, 800);
+    } else {
+      msg.textContent = 'неверный код';
+      msg.className = 'safe-hint err';
+      input.value = '';
+      setTimeout(() => {
+        msg.textContent = 'заперто';
+        msg.className = 'safe-hint';
+      }, 1500);
+    }
+  }
+
+  btn.addEventListener('click', tryOpen);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') tryOpen(); });
+})();
