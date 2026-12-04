@@ -1,3 +1,4 @@
+
 (function () {
   const fxCanvas = document.createElement('canvas');
   fxCanvas.id = 'fx-canvas';
@@ -9,15 +10,6 @@
   let stars = [];
   let sunRays = [];
   let sunBurstCooldown = 0;
-
-  // ДОБАВЛЕНО: лепестки и частицы сгорания
-  let petals = [];
-  let petalBurns = [];
-  let wind = 0;
-  let targetWind = 0;
-  let windTimer = 0;
-
-  const PETAL_COUNT = 85;
 
   const moon = { x: 0, y: 0, radius: 200 };
 
@@ -81,17 +73,6 @@
 
     sunRays = [];
     sunBurstCooldown = 12;
-
-    // ДОБАВЛЕНО: инициализация лепестков
-    petals = [];
-    petalBurns = [];
-    wind = 0;
-    targetWind = 0;
-    windTimer = 0;
-
-    for (let i = 0; i < PETAL_COUNT; i++) {
-      petals.push(makePetal(true));
-    }
   }
 
   function makeFallingStar(randomY) {
@@ -105,233 +86,6 @@
       swaySpeed: 0.015 + Math.random() * 0.025,
       alpha: 0.6 + Math.random() * 0.4
     };
-  }
-
-  // =====================================
-  // ЛЕПЕСТКИ САКУРЫ — НОВЫЙ ЭФФЕКТ
-  // ТОЛЬКО СВЕТЛАЯ ТЕМА
-  // =====================================
-
-  function makePetal(initial = false) {
-    const side = Math.floor(Math.random() * 4);
-
-    let x;
-    let y;
-
-    if (initial) {
-      x = Math.random() * W;
-      y = Math.random() * H;
-    } else {
-      // Новые лепестки появляются за краями экрана
-      if (side === 0) {
-        x = -20;
-        y = Math.random() * H;
-      } else if (side === 1) {
-        x = W + 20;
-        y = Math.random() * H;
-      } else if (side === 2) {
-        x = Math.random() * W;
-        y = -20;
-      } else {
-        x = Math.random() * W;
-        y = H + 20;
-      }
-    }
-
-    return {
-      x,
-      y,
-      vx: 1 + Math.random() * 3,
-      vy: random(-2, 2),
-      size: random(3.5, 4.5),
-      angle: Math.random() * Math.PI * 2,
-      rotation: random(-0.12, 0.12),
-      phase: Math.random() * Math.PI * 2,
-      curve: random(0.5, 2),
-      gust: random(0.7, 1.5),
-      trail: []
-    };
-  }
-
-  function createPetalBurn(x, y) {
-    const count = 9;
-
-    for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = random(0.5, 2.4);
-
-      petalBurns.push({
-        x,
-        y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        size: random(0.8, 2),
-        life: 1,
-        decay: random(0.025, 0.055)
-      });
-    }
-  }
-
-  function updatePetalBurns() {
-    for (let i = petalBurns.length - 1; i >= 0; i--) {
-      const p = petalBurns[i];
-
-      p.x += p.vx;
-      p.y += p.vy;
-
-      p.vx *= 0.97;
-      p.vy *= 0.97;
-
-      p.life -= p.decay;
-
-      if (p.life <= 0) {
-        petalBurns.splice(i, 1);
-        continue;
-      }
-
-      ctx.save();
-
-      ctx.globalAlpha = p.life;
-
-      ctx.fillStyle = '#ffd6a0';
-      ctx.shadowColor = '#ffb36b';
-      ctx.shadowBlur = 8;
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-    }
-  }
-
-  function updateSakura() {
-    // Порывы ветра постоянно меняются
-    windTimer--;
-
-    if (windTimer <= 0) {
-      targetWind = random(-1.8, 4.5);
-      windTimer = random(35, 110);
-    }
-
-    wind += (targetWind - wind) * 0.025;
-
-    const sunRadius = moon.radius * 1.12;
-
-    for (let i = 0; i < petals.length; i++) {
-      const p = petals[i];
-
-      p.phase += 0.045 * p.gust;
-
-      // Хаотичное движение с изгибами
-      const curveX = Math.sin(p.phase) * p.curve;
-      const curveY = Math.cos(p.phase * 1.3) * p.curve;
-
-      p.vx += wind * 0.035 + curveX * 0.025;
-      p.vy += curveY * 0.035;
-
-      p.vx *= 0.985;
-      p.vy *= 0.985;
-
-      // Ограничение скорости
-      p.vx = Math.max(-2.5, Math.min(7, p.vx));
-      p.vy = Math.max(-4, Math.min(4, p.vy));
-
-      p.x += p.vx;
-      p.y += p.vy;
-
-      p.angle += p.rotation + p.vx * 0.012;
-
-      // Белый след
-      p.trail.push({
-        x: p.x,
-        y: p.y,
-        life: 1
-      });
-
-      if (p.trail.length > 6) {
-        p.trail.shift();
-      }
-
-      p.trail.forEach(point => {
-        point.life -= 0.16;
-      });
-
-      // Столкновение с солнцем
-      const dx = p.x - moon.x;
-      const dy = p.y - moon.y;
-      const distance = Math.hypot(dx, dy);
-
-      if (distance <= sunRadius + p.size) {
-        createPetalBurn(p.x, p.y);
-        petals[i] = makePetal(false);
-        continue;
-      }
-
-      // Если лепесток улетел за экран
-      if (
-        p.x < -50 ||
-        p.x > W + 50 ||
-        p.y < -50 ||
-        p.y > H + 50
-      ) {
-        petals[i] = makePetal(false);
-        continue;
-      }
-
-      // Рисуем белый след
-      ctx.save();
-
-      p.trail.forEach(point => {
-        if (point.life <= 0) return;
-
-        ctx.globalAlpha = point.life * 0.35;
-        ctx.fillStyle = '#ffffff';
-
-        ctx.beginPath();
-        ctx.arc(
-          point.x,
-          point.y,
-          p.size * 0.45,
-          0,
-          Math.PI * 2
-        );
-
-        ctx.fill();
-      });
-
-      ctx.restore();
-
-      // Рисуем сам лепесток
-      ctx.save();
-
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.angle);
-
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = '#ffffff';
-
-      ctx.beginPath();
-      ctx.ellipse(
-        0,
-        0,
-        p.size,
-        p.size * 0.58,
-        0,
-        0,
-        Math.PI * 2
-      );
-
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    updatePetalBurns();
-  }
-
-  function random(min, max) {
-    return Math.random() * (max - min) + min;
   }
 
   // =====================================
@@ -404,6 +158,7 @@
         (Math.random() - 0.5) * 0.55;
 
       const startRadius = sunRadius * (0.94 + Math.random() * 0.1);
+
       this.startX = moon.x + Math.cos(angle) * startRadius;
       this.startY = moon.y + Math.sin(angle) * startRadius;
 
@@ -696,27 +451,6 @@
     ctx.restore();
 
     // ПАДАЮЩИЕ ЗВЁЗДЫ
-    // ДОБАВЛЕНО: притяжение ближайших звёзд к курсору
-
-    const nearestStars = [];
-
-    if (hasMouseMoved) {
-      for (const s of stars) {
-        const dx = mouse.x - s.x;
-        const dy = mouse.y - s.y;
-        const distance = Math.hypot(dx, dy);
-
-        if (distance < 280) {
-          nearestStars.push({ star: s, distance });
-        }
-      }
-    }
-
-    nearestStars.sort((a, b) => a.distance - b.distance);
-
-    const attractedStars = new Set(
-      nearestStars.slice(0, 9).map(item => item.star)
-    );
 
     for (let i = 0; i < stars.length; i++) {
       const s = stars[i];
@@ -724,18 +458,6 @@
       s.sway += s.swaySpeed;
       s.y += s.vy;
       s.x += s.vx + Math.sin(s.sway) * 0.6;
-
-      // Притягиваются только ближайшие 9 звёзд
-      if (attractedStars.has(s)) {
-        const dx = mouse.x - s.x;
-        const dy = mouse.y - s.y;
-        const distance = Math.hypot(dx, dy) || 1;
-
-        const force = (1 - distance / 280) * 0.14;
-
-        s.x += (dx / distance) * force;
-        s.y += (dy / distance) * force;
-      }
 
       if (s.y > H + 20) {
         stars[i] = makeFallingStar(false);
@@ -757,6 +479,7 @@
       ctx.lineWidth = 1.5;
 
       ctx.beginPath();
+
       ctx.moveTo(-s.r * 4, 0);
       ctx.lineTo(s.r * 4, 0);
 
@@ -995,11 +718,8 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Солнце и его эффекты
+    // Только солнце и его эффекты.
     drawSun();
-
-    // ДОБАВЛЕНО: лепестки только в светлой теме
-    updateSakura();
   }
 
   // =====================================
