@@ -27,6 +27,7 @@
     <nav class="tabs" role="tablist">
       <button class="tab active magnetic" data-tab="about" role="tab">ОБО МНЕ</button>
       <button class="tab magnetic" data-tab="price" role="tab">ПРАЙС</button>
+      <button class="tab magnetic" data-tab="faq" role="tab">FAQ</button>
       <button class="tab magnetic" data-tab="portfolio" role="tab">ПОРТФОЛИО</button>
       <button class="tab magnetic" data-tab="contact" role="tab">СВЯЗЬ</button>
     </nav>
@@ -43,7 +44,7 @@
             Сейчас ведётся активный набор учеников по программированию
             на <strong>RUST, JS, Python, HTML/CSS.</strong> в моём Telegram-канале —
             <em>"скоро здесь будет ссылка" </em>.
-            Открой сейф, чтобы получить промокод на  скидку 30%!
+            Открой сейф, чтобы получить промокод на скидку 30%!
           </p>
         </div>
 
@@ -78,335 +79,136 @@
     <section class="tab-panel" data-panel="price">
       <h2>Прайс</h2>
       <p class="price-note">
-        Все цены — <strong>минималка</strong>. Итоговая стоимость растёт
+        Все цены — <strong>ОТ</strong>. Итоговая стоимость растёт
         в зависимости от объёма работы, сложности и сроков.
+        <br><strong>Клик по любой позиции</strong> — перейти во вкладку «Связь».
       </p>
+
+      <h3 class="price-category">Пакеты</h3>
+      <div class="packages">
+        <a class="pkg magnetic" href="#contact" data-goto="contact">
+          <h3>Старт</h3>
+          <p class="pkg-price">от 9 000 ₽</p>
+          <small>лендинг + базовый Telegram-бот</small>
+          <ul>
+            <li>Адаптивный лендинг</li>
+            <li>Telegram-бот (базовый)</li>
+            <li>Подключение домена</li>
+            <li>Срок: 5–7 дней</li>
+          </ul>
+          <span class="pkg-go">Заказать →</span>
+        </a>
+
+        <a class="pkg featured magnetic" href="#contact" data-goto="contact">
+          <h3>Бизнес</h3>
+          <p class="pkg-price">от 24 000 ₽</p>
+          <small>сайт + админ-панель</small>
+          <ul>
+            <li>Многостраничный сайт (до 5 стр.)</li>
+            <li>Админ-панель</li>
+            <li>Авторизация</li>
+            <li>SEO-база + деплой</li>
+            <li>Срок: 10–14 дней</li>
+          </ul>
+          <span class="pkg-go">Заказать →</span>
+        </a>
+
+        <a class="pkg magnetic" href="#contact" data-goto="contact">
+          <h3>Под ключ</h3>
+          <p class="pkg-price">от 45 000 ₽</p>
+          <small>web app + bot + API</small>
+          <ul>
+            <li>Web App / SaaS MVP</li>
+            <li>Telegram-бот с панелью</li>
+            <li>Backend API (Rust/Python)</li>
+            <li>Деплой и настройка</li>
+            <li>Срок: по ТЗ</li>
+          </ul>
+          <span class="pkg-go">Заказать →</span>
+        </a>
+      </div>
 
       <h3 class="price-category">HTML / CSS / JavaScript</h3>
       <div class="cards">
-        <div class="card">
+        <a class="card magnetic" href="#contact" data-goto="contact">
           <h3>HTML/CSS вёрстка</h3>
           <p class="price">от 2 000 ₽</p>
-          <ul>
-            <li>Вёрстка по макету</li>
-            <li>HTML и CSS</li>
-            <li>Адаптация под устройства</li>
-          </ul>
-        </div>
-
-        <div class="card">
+          <ul><li>Вёрстка по макету</li><li>HTML и CSS</li><li>Адаптация под устройства</li></ul>
+        </a>
+        <a class="card magnetic" href="#contact" data-goto="contact">
           <h3>Адаптивная вёрстка</h3>
           <p class="price">от 2 000 ₽</p>
-          <ul>
-            <li>Мобильная версия</li>
-            <li>Планшеты и компьютеры</li>
-            <li>Корректное отображение</li>
-          </ul>
-        </div>
-
-        <div class="card">
+          <ul><li>Мобильная версия</li><li>Планшеты и компьютеры</li><li>Корректное отображение</li></ul>
+        </a>
+        <a class="card magnetic" href="#contact" data-goto="contact">
           <h3>JavaScript-функционал</h3>
           <p class="price">от 2 000 ₽</p>
-          <ul>
-            <li>Интерактивные элементы</li>
-            <li>Анимации и эффекты</li>
-            <li>Работа с API</li>
-          </ul>
-        </div>
-
-        <div class="card">
+          <ul><li>Интерактивные элементы</li><li>Анимации и эффекты</li><li>Работа с API</li></ul>
+        </a>
+        <a class="card magnetic" href="#contact" data-goto="contact">
           <h3>Лендинг</h3>
           <p class="price">от 6 000 ₽</p>
-          <ul>
-            <li>Адаптивный дизайн</li>
-            <li>Анимации и эффекты</li>
-            <li>Одностраничный сайт</li>
-            <li>3–5 дней</li>
-          </ul>
-        </div>
-
-        <div class="card">
+          <ul><li>Адаптивный дизайн</li><li>Анимации и эффекты</li><li>Одностраничный сайт</li><li>3–5 дней</li></ul>
+        </a>
+        <a class="card magnetic" href="#contact" data-goto="contact">
           <h3>Многостраничный сайт</h3>
           <p class="price">от 14 000 ₽</p>
-          <ul>
-            <li>До 5 страниц</li>
-            <li>SEO-база</li>
-            <li>Оптимизация</li>
-            <li>7–14 дней</li>
-          </ul>
-        </div>
-
-        <div class="card">
+          <ul><li>До 5 страниц</li><li>SEO-база</li><li>Оптимизация</li><li>7–14 дней</li></ul>
+        </a>
+        <a class="card magnetic" href="#contact" data-goto="contact">
           <h3>Интернет-магазин</h3>
           <p class="price">от 12 000 ₽</p>
-          <ul>
-            <li>Каталог товаров</li>
-            <li>Корзина</li>
-            <li>Фильтры и поиск</li>
-            <li>Оформление заказов</li>
-          </ul>
-        </div>
-
-        <div class="card">
+          <ul><li>Каталог товаров</li><li>Корзина</li><li>Фильтры и поиск</li><li>Оформление заказов</li></ul>
+        </a>
+        <a class="card magnetic" href="#contact" data-goto="contact">
           <h3>Админ-панель / Dashboard</h3>
           <p class="price">от 10 000 ₽</p>
-          <ul>
-            <li>Графики и статистика</li>
-            <li>Управление данными</li>
-            <li>Пользовательский интерфейс</li>
-          </ul>
-        </div>
-
-        <div class="card">
+          <ul><li>Графики и статистика</li><li>Управление данными</li><li>Пользовательский интерфейс</li></ul>
+        </a>
+        <a class="card magnetic" href="#contact" data-goto="contact">
           <h3>Веб-приложение</h3>
           <p class="price">от 12 000 ₽</p>
-          <ul>
-            <li>Личный кабинет</li>
-            <li>Авторизация</li>
-            <li>Интерактивный интерфейс</li>
-          </ul>
-        </div>
-
-        <div class="card">
+          <ul><li>Личный кабинет</li><li>Авторизация</li><li>Интерактивный интерфейс</li></ul>
+        </a>
+        <a class="card magnetic" href="#contact" data-goto="contact">
           <h3>CRM-система</h3>
           <p class="price">от 18 000 ₽</p>
-          <ul>
-            <li>Управление клиентами</li>
-            <li>Учёт заявок</li>
-            <li>Панель управления</li>
-          </ul>
-        </div>
+          <ul><li>Управление клиентами</li><li>Учёт заявок</li><li>Панель управления</li></ul>
+        </a>
       </div>
 
       <h3 class="price-category">Python</h3>
       <div class="cards">
-        <div class="card">
-          <h3>Python-скрипт</h3>
-          <p class="price">от 1 500 ₽</p>
-          <ul>
-            <li>Автоматизация задач</li>
-            <li>Обработка информации</li>
-            <li>Небольшие программы</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Telegram-бот</h3>
-          <p class="price">от 2 000 ₽</p>
-          <ul>
-            <li>Команды и кнопки</li>
-            <li>Автоматические ответы</li>
-            <li>Обработка сообщений</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Discord-бот</h3>
-          <p class="price">от 2 000 ₽</p>
-          <ul>
-            <li>Команды</li>
-            <li>Модерация</li>
-            <li>Уведомления</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Парсер сайтов</h3>
-          <p class="price">от 3 000 ₽</p>
-          <ul>
-            <li>Сбор открытых данных</li>
-            <li>Обработка информации</li>
-            <li>Экспорт результатов</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Excel / Google Sheets</h3>
-          <p class="price">от 1 500 ₽</p>
-          <ul>
-            <li>Автоматизация таблиц</li>
-            <li>Формулы и расчёты</li>
-            <li>Генерация отчётов</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>AI-бот / AI-ассистент</h3>
-          <p class="price">от 5 000 ₽</p>
-          <ul>
-            <li>Подключение AI API</li>
-            <li>Обработка запросов</li>
-            <li>Интеграции</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Генератор PDF</h3>
-          <p class="price">от 3 000 ₽</p>
-          <ul>
-            <li>Создание документов</li>
-            <li>Шаблоны</li>
-            <li>Автоматическое заполнение</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Desktop-программа</h3>
-          <p class="price">от 4 000 ₽</p>
-          <ul>
-            <li>Графический интерфейс</li>
-            <li>Обработка файлов</li>
-            <li>Локальные инструменты</li>
-          </ul>
-        </div>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Python-скрипт</h3><p class="price">от 1 500 ₽</p><ul><li>Автоматизация задач</li><li>Обработка информации</li><li>Небольшие программы</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Telegram-бот</h3><p class="price">от 2 000 ₽</p><ul><li>Команды и кнопки</li><li>Автоматические ответы</li><li>Обработка сообщений</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Discord-бот</h3><p class="price">от 2 000 ₽</p><ul><li>Команды</li><li>Модерация</li><li>Уведомления</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Парсер сайтов</h3><p class="price">от 3 000 ₽</p><ul><li>Сбор открытых данных</li><li>Обработка информации</li><li>Экспорт результатов</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Excel / Google Sheets</h3><p class="price">от 1 500 ₽</p><ul><li>Автоматизация таблиц</li><li>Формулы и расчёты</li><li>Генерация отчётов</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>AI-бот / AI-ассистент</h3><p class="price">от 5 000 ₽</p><ul><li>Подключение AI API</li><li>Обработка запросов</li><li>Интеграции</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Генератор PDF</h3><p class="price">от 3 000 ₽</p><ul><li>Создание документов</li><li>Шаблоны</li><li>Автоматическое заполнение</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Desktop-программа</h3><p class="price">от 4 000 ₽</p><ul><li>Графический интерфейс</li><li>Обработка файлов</li><li>Локальные инструменты</li></ul></a>
       </div>
 
       <h3 class="price-category">Rust</h3>
       <div class="cards">
-        <div class="card">
-          <h3>Rust CLI-программа</h3>
-          <p class="price">от 4 000 ₽</p>
-          <ul>
-            <li>Консольные утилиты</li>
-            <li>Обработка файлов</li>
-            <li>Автоматизация процессов</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Rust Backend / API</h3>
-          <p class="price">от 10 000 ₽</p>
-          <ul>
-            <li>REST API</li>
-            <li>Серверная логика</li>
-            <li>Базы данных</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Сетевые инструменты</h3>
-          <p class="price">от 8 000 ₽</p>
-          <ul>
-            <li>Мониторинг соединений</li>
-            <li>TCP / UDP</li>
-            <li>Сетевые утилиты</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Обработка больших данных</h3>
-          <p class="price">от 8 000 ₽</p>
-          <ul>
-            <li>Многопоточность</li>
-            <li>Оптимизация скорости</li>
-            <li>Обработка больших файлов</li>
-          </ul>
-        </div>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Rust CLI-программа</h3><p class="price">от 4 000 ₽</p><ul><li>Консольные утилиты</li><li>Обработка файлов</li><li>Автоматизация процессов</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Rust Backend / API</h3><p class="price">от 10 000 ₽</p><ul><li>REST API</li><li>Серверная логика</li><li>Базы данных</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Сетевые инструменты</h3><p class="price">от 8 000 ₽</p><ul><li>Мониторинг соединений</li><li>TCP / UDP</li><li>Сетевые утилиты</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Обработка больших данных</h3><p class="price">от 8 000 ₽</p><ul><li>Многопоточность</li><li>Оптимизация скорости</li><li>Обработка больших файлов</li></ul></a>
       </div>
 
       <h3 class="price-category">Комплексная разработка</h3>
       <div class="cards">
-        <div class="card">
-          <h3>Сервис сокращения ссылок</h3>
-          <p class="price">от 4 000 ₽</p>
-          <ul>
-            <li>Короткие ссылки</li>
-            <li>Переадресация</li>
-            <li>Статистика переходов</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Система бронирования</h3>
-          <p class="price">от 12 000 ₽</p>
-          <ul>
-            <li>Календарь</li>
-            <li>Запись клиентов</li>
-            <li>Управление заявками</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Финансовый трекер</h3>
-          <p class="price">от 8 000 ₽</p>
-          <ul>
-            <li>Учёт расходов</li>
-            <li>Статистика</li>
-            <li>Графики</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Парсер с Dashboard</h3>
-          <p class="price">от 8 000 ₽</p>
-          <ul>
-            <li>Сбор информации</li>
-            <li>Веб-панель</li>
-            <li>Мониторинг данных</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>AI-генератор контента</h3>
-          <p class="price">от 8 000 ₽</p>
-          <ul>
-            <li>Генерация текста</li>
-            <li>Подключение AI API</li>
-            <li>Удобный интерфейс</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Discord-бот с Dashboard</h3>
-          <p class="price">от 4 000 ₽</p>
-          <ul>
-            <li>Discord API</li>
-            <li>Веб-панель управления</li>
-            <li>Настройки и статистика</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>API для приложения</h3>
-          <p class="price">от 12 000 ₽</p>
-          <ul>
-            <li>Backend</li>
-            <li>Авторизация</li>
-            <li>База данных</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>SaaS MVP</h3>
-          <p class="price">от 20 000 ₽</p>
-          <ul>
-            <li>Регистрация пользователей</li>
-            <li>Основной функционал</li>
-            <li>Панель управления</li>
-            <li>Первичный деплой</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Web App / Telegram Bot</h3>
-          <p class="price">от 25 000 ₽</p>
-          <ul>
-            <li>Backend на Rust / Python</li>
-            <li>API и авторизация</li>
-            <li>Интеграции и деплой</li>
-            <li>Срок по ТЗ</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>Desktop-приложение на Rust + JS</h3>
-          <p class="price">от 12 000 ₽</p>
-          <ul>
-            <li>Интерфейс на HTML/CSS/JS</li>
-            <li>Логика на Rust</li>
-            <li>Работа с файлами</li>
-          </ul>
-        </div>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Сервис сокращения ссылок</h3><p class="price">от 4 000 ₽</p><ul><li>Короткие ссылки</li><li>Переадресация</li><li>Статистика переходов</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Система бронирования</h3><p class="price">от 12 000 ₽</p><ul><li>Календарь</li><li>Запись клиентов</li><li>Управление заявками</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Финансовый трекер</h3><p class="price">от 8 000 ₽</p><ul><li>Учёт расходов</li><li>Статистика</li><li>Графики</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Парсер с Dashboard</h3><p class="price">от 8 000 ₽</p><ul><li>Сбор информации</li><li>Веб-панель</li><li>Мониторинг данных</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>AI-генератор контента</h3><p class="price">от 8 000 ₽</p><ul><li>Генерация текста</li><li>Подключение AI API</li><li>Удобный интерфейс</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Discord-бот с Dashboard</h3><p class="price">от 4 000 ₽</p><ul><li>Discord API</li><li>Веб-панель управления</li><li>Настройки и статистика</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>API для приложения</h3><p class="price">от 12 000 ₽</p><ul><li>Backend</li><li>Авторизация</li><li>База данных</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>SaaS MVP</h3><p class="price">от 20 000 ₽</p><ul><li>Регистрация пользователей</li><li>Основной функционал</li><li>Панель управления</li><li>Первичный деплой</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Web App / Telegram Bot</h3><p class="price">от 25 000 ₽</p><ul><li>Backend на Rust / Python</li><li>API и авторизация</li><li>Интеграции и деплой</li><li>Срок по ТЗ</li></ul></a>
+        <a class="card magnetic" href="#contact" data-goto="contact"><h3>Desktop-приложение на Rust + JS</h3><p class="price">от 12 000 ₽</p><ul><li>Интерфейс на HTML/CSS/JS</li><li>Логика на Rust</li><li>Работа с файлами</li></ul></a>
       </div>
 
       <p class="price-note">
@@ -414,6 +216,96 @@
         сторонних сервисов и дальнейшей технической поддержки рассчитывается отдельно.
         Точная цена и сроки согласовываются после обсуждения технического задания.
       </p>
+
+      <div class="offer">
+        <h3>Условия работы</h3>
+        <ul>
+          <li>Оплата: 50% предоплата, 50% — после сдачи. Крупные проекты — по этапам.</li>
+          <li>Правки: 2–3 круга в рамках согласованного ТЗ. Изменение объёма — отдельно.</li>
+          <li>Хостинг, домен, платные API и сторонние сервисы оплачивает заказчик.</li>
+          <li>Сроки начинаются после получения предоплаты и финального ТЗ.</li>
+          <li>Поддержка после сдачи: базовые консультации — по договорённости, долгосрочное сопровождение — отдельный тариф.</li>
+          <li>Все цены на сайте указаны <b>ОТ</b> и не являются публичной офертой; точная стоимость — после обсуждения ТЗ.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="faq">
+      <h2>FAQ</h2>
+      <p class="price-note">Нажмите на вопрос — откроется ответ.</p>
+      <div class="faq-list">
+
+        <div class="faq-item">
+          <button class="faq-q magnetic" type="button">Как начать работу?<span class="plus">+</span></button>
+          <div class="faq-a">Напишите мне в Telegram <a href="https://t.me/chapiteaus" target="_blank" rel="noopener">@chapiteaus</a> с кратким описанием задачи. Я отвечу, задам уточняющие вопросы и предложу план и цену.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q magnetic" type="button">Нужно ли техническое задание (ТЗ)?<span class="plus">+</span></button>
+          <div class="faq-a">Желательно, но не обязательно. Если ТЗ нет — помогу составить: разберём функционал, сроки и бюджет. Чем точнее ТЗ, тем точнее цена.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q magnetic" type="button">Как происходит оплата?<span class="plus">+</span></button>
+          <div class="faq-a">Стандартно: 50% предоплата, 50% — после сдачи. Для крупных проектов возможна разбивка на этапы. Способы оплаты обсуждаются индивидуально.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q magnetic" type="button">Сколько правок входит в работу?<span class="plus">+</span></button>
+          <div class="faq-a">Обычно 2–3 круга правок в рамках согласованного ТЗ. Существенные изменения объёма — отдельно. Все условия фиксируем до старта.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q magnetic" type="button">Что если результат не понравится?<span class="plus">+</span></button>
+          <div class="faq-a">Работаем поэтапно: вы видите промежуточный результат и вносите правки. Так мы избегаем сюрпризов к финалу. Если что-то пошло не так — обсуждаем и решаем.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q magnetic" type="button">Сколько времени занимает проект?<span class="plus">+</span></button>
+          <div class="faq-a">Лендинг — 3–5 дней, многостраничник — 7–14 дней, комплексные проекты — от 2–3 недель. Точный срок называю после обсуждения ТЗ.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q magnetic" type="button">Вы работаете по договору?<span class="plus">+</span></button>
+          <div class="faq-a">Да, могу оформить простой договор. Для небольших задач достаточно переписки в Telegram с фиксацией объёма и цены.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q magnetic" type="button">Кто оплачивает хостинг и домен?<span class="plus">+</span></button>
+          <div class="faq-a">Хостинг, домен, платные API и сторонние сервисы оплачивает заказчик. Я помогаю выбрать и настроить, но расходы — на вашей стороне.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q magnetic" type="button">Есть ли поддержка после сдачи?<span class="plus">+</span></button>
+          <div class="faq-a">Да, базовая поддержка (консультации, мелкие правки) — по договорённости. Долгосрочное сопровождение — отдельно, по тарифу.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q magnetic" type="button">Можно ли заказать только бота или только вёрстку?<span class="plus">+</span></button>
+          <div class="faq-a">Да. Можно заказать любую позицию из прайса отдельно — не обязательно брать пакет. Пакеты — для тех, кому нужно «под ключ» и дешевле, чем по частям.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q magnetic" type="button">Работаете ли вы с чужим кодом?<span class="plus">+</span></button>
+          <div class="faq-a">Да, беру проекты на доработку, если код читаемый. Перед стартом смотрю репозиторий и говорю, реально ли уложиться в бюджет.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q magnetic" type="button">Как передаётся результат?<span class="plus">+</span></button>
+          <div class="faq-a">Git-репозиторий или архив с исходниками + инструкция по запуску. По желанию — помогаю с деплоем на ваш хостинг.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q magnetic" type="button">Можно ли оплатить частями?<span class="plus">+</span></button>
+          <div class="faq-a">Для проектов от 20 000 ₽ — да, разбиваем на 2–3 этапа. Для мелких задач — стандартная схема 50/50.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q magnetic" type="button">Что входит в «поддержку»?<span class="plus">+</span></button>
+          <div class="faq-a">Базово: ответы на вопросы, мелкие правки (текст, цвета, небольшие баги) в течение 14 дней после сдачи. Дальше — по отдельному тарифу.</div>
+        </div>
+
+      </div>
     </section>
 
     <section class="tab-panel" data-panel="portfolio">
@@ -473,6 +365,7 @@
   <script src="cursor-effects.js"></script>
   <script src="bg-effects.js"></script>
   <script src="tabs.js"></script>
+  <script src="faq.js"></script>
   <script src="safe.js"></script>
   <script src="theme-switcher.js"></script>
 
@@ -497,6 +390,21 @@
           playing = false;
           btn.textContent = '♪';
         }
+      });
+
+      // Клик по позиции прайса -> переключение на вкладку "СВЯЗЬ"
+      const gotoLinks = document.querySelectorAll('[data-goto]');
+      const tabs = document.querySelectorAll('.tab');
+      const panels = document.querySelectorAll('.tab-panel');
+
+      gotoLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = link.dataset.goto;
+          tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === target));
+          panels.forEach(p => p.classList.toggle('active', p.dataset.panel === target));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
       });
     });
   </script>
