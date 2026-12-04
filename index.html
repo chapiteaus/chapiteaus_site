@@ -14,6 +14,7 @@
   <audio id="bg-music" loop>
     <source src="https://github.com/chapiteaus/chapiteaus_site/raw/main/ambient.mp3" type="audio/mpeg" />
   </audio>
+
   <button id="audio-toggle" class="audio-btn magnetic" aria-label="Включить музыку">♪</button>
   <button id="theme-toggle" class="theme-btn magnetic" aria-label="Сменить тему">☾</button>
 
@@ -40,8 +41,9 @@
           </p>
           <p>
             Сейчас ведётся активный набор учеников по программированию
-            на <strong>RUST, Js, Python, HTML/CSS. </strong> в моём Telegram-канале — <em>ПУПС И ЧУПС</em>.
-            Открой сейф, чтобы получить промокод на бесплатное занятие и скидку 30%!.
+            на <strong>RUST, JS, Python, HTML/CSS.</strong> в моём Telegram-канале —
+            <em>ПУПС И ЧУПС</em>.
+            Открой сейф, чтобы получить промокод на бесплатное занятие и скидку 30%!
           </p>
         </div>
 
@@ -58,12 +60,13 @@
                   <line x1="84" y1="50" x2="94" y2="50" stroke="currentColor" stroke-width="2"/>
                 </g>
                 <text x="50" y="56" text-anchor="middle" font-size="20"
-                      font-family="Georgia, serif" fill="currentColor" class="dial-tg">tg</text>
+                  font-family="Georgia, serif" fill="currentColor" class="dial-tg">tg</text>
               </svg>
             </div>
+
             <div class="safe-slot">
               <input id="safe-input" type="password" maxlength="10"
-                     placeholder="пароль" autocomplete="off" />
+                placeholder="пароль" autocomplete="off" />
               <button id="safe-btn" class="magnetic" aria-label="Открыть">→</button>
             </div>
             <p class="safe-hint" id="safe-msg">заперто</p>
@@ -79,35 +82,338 @@
         в зависимости от объёма работы, сложности и сроков.
       </p>
 
+      <h3 class="price-category">HTML / CSS / JavaScript</h3>
       <div class="cards">
+        <div class="card">
+          <h3>HTML/CSS вёрстка</h3>
+          <p class="price">от 2 000 ₽</p>
+          <ul>
+            <li>Вёрстка по макету</li>
+            <li>HTML и CSS</li>
+            <li>Адаптация под устройства</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Адаптивная вёрстка</h3>
+          <p class="price">от 2 000 ₽</p>
+          <ul>
+            <li>Мобильная версия</li>
+            <li>Планшеты и компьютеры</li>
+            <li>Корректное отображение</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>JavaScript-функционал</h3>
+          <p class="price">от 2 000 ₽</p>
+          <ul>
+            <li>Интерактивные элементы</li>
+            <li>Анимации и эффекты</li>
+            <li>Работа с API</li>
+          </ul>
+        </div>
+
         <div class="card">
           <h3>Лендинг</h3>
           <p class="price">от 6 000 ₽</p>
           <ul>
-            <li>Адаптив, анимации</li>
-            <li>Одностраничник с душой</li>
+            <li>Адаптивный дизайн</li>
+            <li>Анимации и эффекты</li>
+            <li>Одностраничный сайт</li>
             <li>3–5 дней</li>
           </ul>
         </div>
+
         <div class="card">
-          <h3>Многостраничник</h3>
+          <h3>Многостраничный сайт</h3>
           <p class="price">от 14 000 ₽</p>
           <ul>
             <li>До 5 страниц</li>
-            <li>SEO-база, оптимизация</li>
+            <li>SEO-база</li>
+            <li>Оптимизация</li>
             <li>7–14 дней</li>
           </ul>
         </div>
+
+        <div class="card">
+          <h3>Интернет-магазин</h3>
+          <p class="price">от 12 000 ₽</p>
+          <ul>
+            <li>Каталог товаров</li>
+            <li>Корзина</li>
+            <li>Фильтры и поиск</li>
+            <li>Оформление заказов</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Админ-панель / Dashboard</h3>
+          <p class="price">от 10 000 ₽</p>
+          <ul>
+            <li>Графики и статистика</li>
+            <li>Управление данными</li>
+            <li>Пользовательский интерфейс</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Веб-приложение</h3>
+          <p class="price">от 12 000 ₽</p>
+          <ul>
+            <li>Личный кабинет</li>
+            <li>Авторизация</li>
+            <li>Интерактивный интерфейс</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>CRM-система</h3>
+          <p class="price">от 18 000 ₽</p>
+          <ul>
+            <li>Управление клиентами</li>
+            <li>Учёт заявок</li>
+            <li>Панель управления</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="price-category">Python</h3>
+      <div class="cards">
+        <div class="card">
+          <h3>Python-скрипт</h3>
+          <p class="price">от 1 500 ₽</p>
+          <ul>
+            <li>Автоматизация задач</li>
+            <li>Обработка информации</li>
+            <li>Небольшие программы</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Telegram-бот</h3>
+          <p class="price">от 2 000 ₽</p>
+          <ul>
+            <li>Команды и кнопки</li>
+            <li>Автоматические ответы</li>
+            <li>Обработка сообщений</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Discord-бот</h3>
+          <p class="price">от 2 000 ₽</p>
+          <ul>
+            <li>Команды</li>
+            <li>Модерация</li>
+            <li>Уведомления</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Парсер сайтов</h3>
+          <p class="price">от 3 000 ₽</p>
+          <ul>
+            <li>Сбор открытых данных</li>
+            <li>Обработка информации</li>
+            <li>Экспорт результатов</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Excel / Google Sheets</h3>
+          <p class="price">от 1 500 ₽</p>
+          <ul>
+            <li>Автоматизация таблиц</li>
+            <li>Формулы и расчёты</li>
+            <li>Генерация отчётов</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>AI-бот / AI-ассистент</h3>
+          <p class="price">от 5 000 ₽</p>
+          <ul>
+            <li>Подключение AI API</li>
+            <li>Обработка запросов</li>
+            <li>Интеграции</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Генератор PDF</h3>
+          <p class="price">от 3 000 ₽</p>
+          <ul>
+            <li>Создание документов</li>
+            <li>Шаблоны</li>
+            <li>Автоматическое заполнение</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Desktop-программа</h3>
+          <p class="price">от 4 000 ₽</p>
+          <ul>
+            <li>Графический интерфейс</li>
+            <li>Обработка файлов</li>
+            <li>Локальные инструменты</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="price-category">Rust</h3>
+      <div class="cards">
+        <div class="card">
+          <h3>Rust CLI-программа</h3>
+          <p class="price">от 4 000 ₽</p>
+          <ul>
+            <li>Консольные утилиты</li>
+            <li>Обработка файлов</li>
+            <li>Автоматизация процессов</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Rust Backend / API</h3>
+          <p class="price">от 10 000 ₽</p>
+          <ul>
+            <li>REST API</li>
+            <li>Серверная логика</li>
+            <li>Базы данных</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Сетевые инструменты</h3>
+          <p class="price">от 8 000 ₽</p>
+          <ul>
+            <li>Мониторинг соединений</li>
+            <li>TCP / UDP</li>
+            <li>Сетевые утилиты</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Обработка больших данных</h3>
+          <p class="price">от 8 000 ₽</p>
+          <ul>
+            <li>Многопоточность</li>
+            <li>Оптимизация скорости</li>
+            <li>Обработка больших файлов</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="price-category">Комплексная разработка</h3>
+      <div class="cards">
+        <div class="card">
+          <h3>Сервис сокращения ссылок</h3>
+          <p class="price">от 4 000 ₽</p>
+          <ul>
+            <li>Короткие ссылки</li>
+            <li>Переадресация</li>
+            <li>Статистика переходов</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Система бронирования</h3>
+          <p class="price">от 12 000 ₽</p>
+          <ul>
+            <li>Календарь</li>
+            <li>Запись клиентов</li>
+            <li>Управление заявками</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Финансовый трекер</h3>
+          <p class="price">от 8 000 ₽</p>
+          <ul>
+            <li>Учёт расходов</li>
+            <li>Статистика</li>
+            <li>Графики</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Парсер с Dashboard</h3>
+          <p class="price">от 8 000 ₽</p>
+          <ul>
+            <li>Сбор информации</li>
+            <li>Веб-панель</li>
+            <li>Мониторинг данных</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>AI-генератор контента</h3>
+          <p class="price">от 8 000 ₽</p>
+          <ul>
+            <li>Генерация текста</li>
+            <li>Подключение AI API</li>
+            <li>Удобный интерфейс</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Discord-бот с Dashboard</h3>
+          <p class="price">от 4 000 ₽</p>
+          <ul>
+            <li>Discord API</li>
+            <li>Веб-панель управления</li>
+            <li>Настройки и статистика</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>API для приложения</h3>
+          <p class="price">от 12 000 ₽</p>
+          <ul>
+            <li>Backend</li>
+            <li>Авторизация</li>
+            <li>База данных</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>SaaS MVP</h3>
+          <p class="price">от 20 000 ₽</p>
+          <ul>
+            <li>Регистрация пользователей</li>
+            <li>Основной функционал</li>
+            <li>Панель управления</li>
+            <li>Первичный деплой</li>
+          </ul>
+        </div>
+
         <div class="card">
           <h3>Web App / Telegram Bot</h3>
           <p class="price">от 25 000 ₽</p>
           <ul>
             <li>Backend на Rust / Python</li>
-            <li>API, авторизация, деплой</li>
-            <li>срок по ТЗ</li>
+            <li>API и авторизация</li>
+            <li>Интеграции и деплой</li>
+            <li>Срок по ТЗ</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Desktop-приложение на Rust + JS</h3>
+          <p class="price">от 12 000 ₽</p>
+          <ul>
+            <li>Интерфейс на HTML/CSS/JS</li>
+            <li>Логика на Rust</li>
+            <li>Работа с файлами</li>
           </ul>
         </div>
       </div>
+
+      <p class="price-note">
+        <strong>Важно:</strong> стоимость хостинга, домена, платных API,
+        сторонних сервисов и дальнейшей технической поддержки рассчитывается отдельно.
+        Точная цена и сроки согласовываются после обсуждения технического задания.
+      </p>
     </section>
 
     <section class="tab-panel" data-panel="portfolio">
@@ -123,7 +429,9 @@
       <div class="contact-list">
         <a class="big-btn magnetic" href="https://t.me/chapiteaus" target="_blank" rel="noopener">
           <span class="ico">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.47l-.4 5.6c.57 0 .82-.24 1.12-.53l2.7-2.58 5.6 4.1c1.03.57 1.76.27 2.04-.95l3.7-17.3c.34-1.52-.55-2.12-1.55-1.75L1.36 9.9C-.13 10.48-.1 11.34 1.1 11.71l5.2 1.63L18.4 5.7c.57-.37 1.1-.17.66.2L9.04 15.47z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9.04 15.47l-.4 5.6c.57 0 .82-.24 1.12-.53l2.7-2.58 5.6 4.1c1.03.57 1.76.27 2.04-.95l3.7-17.3c.34-1.52-.55-2.12-1.55-1.75L1.36 9.9C-.13 10.48-.1 11.34 1.1 11.71l5.2 1.63L18.4 5.7c.57-.37 1.1-.17.66.2L9.04 15.47z"/>
+            </svg>
           </span>
           <span class="label">
             <strong>Telegram</strong>
@@ -133,7 +441,9 @@
 
         <a class="big-btn magnetic" href="https://github.com/chapiteaus" target="_blank" rel="noopener">
           <span class="ico">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 015.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.35.77 1.04.77 2.1v3.12c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.42 7.88 10.95.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 015.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.35.77 1.04.77 2.1v3.12c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
           </span>
           <span class="label">
             <strong>GitHub</strong>
@@ -143,7 +453,9 @@
 
         <a class="big-btn magnetic" href="https://www.donationalerts.com/r/thanks_for_donateowo" target="_blank" rel="noopener">
           <span class="ico">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
           </span>
           <span class="label">
             <strong>DonationAlerts</strong>
@@ -168,14 +480,22 @@
     document.addEventListener('DOMContentLoaded', () => {
       const audio = document.getElementById('bg-music');
       const btn = document.getElementById('audio-toggle');
+
       audio.volume = 0.15;
       audio.loop = true;
+
       let playing = false;
+
       btn.addEventListener('click', () => {
         if (!playing) {
-          audio.play().then(() => { playing = true; btn.textContent = '❚❚'; }).catch(err => console.error(err));
+          audio.play().then(() => {
+            playing = true;
+            btn.textContent = '❚❚';
+          }).catch(err => console.error(err));
         } else {
-          audio.pause(); playing = false; btn.textContent = '♪';
+          audio.pause();
+          playing = false;
+          btn.textContent = '♪';
         }
       });
     });
