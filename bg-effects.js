@@ -11,13 +11,6 @@
   let sunRays = [];
   let sunBurstCooldown = 0;
 
-  // Новые массивы для сакуры
-  let petals = [];
-  let burns = [];
-
-  const PETAL_COUNT = 85;
-  const PETAL_TRAIL_LENGTH = 7;
-
   const moon = { x: 0, y: 0, radius: 200 };
 
   let mouse = {
@@ -28,9 +21,6 @@
   let hasMouseMoved = false;
 
   const brandEl = document.querySelector('.brand');
-
-  const random = (min, max) =>
-    Math.random() * (max - min) + min;
 
   // =====================================
   // ПОЗИЦИЯ СОЛНЦА И ЛУНЫ
@@ -83,20 +73,6 @@
 
     sunRays = [];
     sunBurstCooldown = 12;
-
-    // Создаём лепестки
-    petals = [];
-
-    for (let i = 0; i < PETAL_COUNT; i++) {
-      const p = makePetal();
-
-      p.x = Math.random() * W;
-      p.y = Math.random() * H;
-
-      petals.push(p);
-    }
-
-    burns = [];
   }
 
   function makeFallingStar(randomY) {
@@ -110,290 +86,6 @@
       swaySpeed: 0.015 + Math.random() * 0.025,
       alpha: 0.6 + Math.random() * 0.4
     };
-  }
-
-  // =====================================
-  // ЛЕПЕСТКИ САКУРЫ
-  // =====================================
-
-  function makePetal() {
-    return {
-      x: random(-40, W + 40),
-      y: random(-40, H + 40),
-
-      // Маленький размер, близкий к курсору
-      size: random(3.5, 4.5),
-
-      // Индивидуальная скорость
-      baseSpeed: random(2.2, 4.2),
-      vx: random(2.2, 4.2),
-      vy: random(-1.2, 1.2),
-
-      rotation: random(0, Math.PI * 2),
-      rotationSpeed: random(-0.14, 0.14),
-
-      // Фазы движения
-      phase: random(0, Math.PI * 2),
-      windPhase: random(0, Math.PI * 2),
-
-      // Индивидуальные характеристики ветра
-      windStrength: random(0.7, 2.2),
-      waveSpeed: random(0.002, 0.006),
-
-      gustTimer: random(10, 55),
-      gustX: random(-1.8, 2.4),
-      gustY: random(-2, 2),
-
-      windX: random(-0.8, 1.2),
-      windY: random(-0.8, 0.8),
-
-      trail: []
-    };
-  }
-
-  // =====================================
-  // БЕЛЫЙ СЛЕД ЛЕПЕСТКОВ
-  // =====================================
-
-  function drawPetalTrail(p) {
-    if (p.trail.length < 2) return;
-
-    ctx.save();
-
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-
-    for (let i = 1; i < p.trail.length; i++) {
-      const a = p.trail[i - 1];
-      const b = p.trail[i];
-
-      const progress = i / p.trail.length;
-      const alpha = b.life * progress * 0.38;
-
-      if (alpha <= 0) continue;
-
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(b.x, b.y);
-
-      ctx.strokeStyle = `rgba(255,255,255,${alpha})`;
-      ctx.lineWidth = 0.5 + progress * 0.7;
-
-      ctx.stroke();
-    }
-
-    ctx.restore();
-  }
-
-  // =====================================
-  // РИСОВАНИЕ ЛЕПЕСТКА
-  // =====================================
-
-  function drawPetal(p) {
-    ctx.save();
-
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.rotation);
-
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = '#ffffff';
-
-    ctx.shadowColor = 'rgba(255,255,255,0.7)';
-    ctx.shadowBlur = 3;
-
-    ctx.beginPath();
-
-    ctx.ellipse(
-      0,
-      0,
-      p.size * 1.05,
-      p.size * 0.72,
-      0,
-      0,
-      Math.PI * 2
-    );
-
-    ctx.fill();
-
-    ctx.restore();
-  }
-
-  // =====================================
-  // ЭФФЕКТ СГОРАНИЯ ЛЕПЕСТКОВ
-  // =====================================
-
-  function createPetalBurn(x, y) {
-    for (let i = 0; i < 8; i++) {
-      const angle = random(0, Math.PI * 2);
-      const speed = random(0.5, 2.2);
-
-      burns.push({
-        x,
-        y,
-
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 0.7,
-
-        size: random(1, 2.8),
-        life: 1,
-        decay: random(0.025, 0.055)
-      });
-    }
-  }
-
-  function updateBurns() {
-    for (let i = burns.length - 1; i >= 0; i--) {
-      const b = burns[i];
-
-      b.x += b.vx;
-      b.y += b.vy;
-
-      b.vx *= 0.985;
-      b.vy *= 0.985;
-
-      b.life -= b.decay;
-
-      if (b.life <= 0) {
-        burns.splice(i, 1);
-        continue;
-      }
-
-      ctx.save();
-
-      ctx.globalAlpha = b.life;
-      ctx.fillStyle = '#ffd2a0';
-
-      ctx.shadowColor = '#ffad79';
-      ctx.shadowBlur = 9;
-
-      ctx.beginPath();
-      ctx.arc(
-        b.x,
-        b.y,
-        b.size * b.life,
-        0,
-        Math.PI * 2
-      );
-
-      ctx.fill();
-      ctx.restore();
-    }
-  }
-
-  // =====================================
-  // ДВИЖЕНИЕ ЛЕПЕСТКОВ И СЛУЧАЙНЫЙ ВЕТЕР
-  // =====================================
-
-  function updateSakura(time) {
-    const sunRadius = moon.radius * 1.12;
-
-    for (let i = 0; i < petals.length; i++) {
-      const p = petals[i];
-
-      // Новый случайный порыв ветра
-      p.gustTimer--;
-
-      if (p.gustTimer <= 0) {
-        p.gustTimer = random(12, 65);
-
-        p.gustX = random(-1.8, 2.8);
-        p.gustY = random(-2.8, 2.8);
-      }
-
-      // Плавная смена направления ветра
-      p.windX += (p.gustX - p.windX) * 0.035;
-      p.windY += (p.gustY - p.windY) * 0.035;
-
-      // Несколько волн создают кривую траекторию
-      const waveX =
-        Math.sin(time * p.waveSpeed + p.phase) *
-        p.windStrength;
-
-      const waveY =
-        Math.cos(time * p.waveSpeed * 1.7 + p.windPhase) *
-        p.windStrength * 1.5;
-
-      // Дополнительные хаотичные колебания
-      const turbulenceX =
-        Math.sin(time * 0.004 + p.phase) * 0.7 +
-        Math.cos(time * 0.0023 + p.windPhase) * 0.5;
-
-      const turbulenceY =
-        Math.cos(time * 0.003 + p.phase) * 0.65 +
-        Math.sin(time * 0.005 + p.windPhase) * 0.4;
-
-      // Скорость с учётом порывов
-      p.vx = p.baseSpeed + p.windX + waveX * 0.35;
-      p.vy = p.windY + waveY * 0.45;
-
-      p.vx += turbulenceX * 0.3;
-      p.vy += turbulenceY * 0.3;
-
-      // Ограничиваем скорость
-      p.vx = Math.max(-1.5, Math.min(p.vx, 7));
-      p.vy = Math.max(-4, Math.min(p.vy, 4));
-
-      // Перемещение
-      p.x += p.vx;
-      p.y += p.vy;
-
-      // Вращение лепестка
-      p.rotation +=
-        p.rotationSpeed +
-        waveX * 0.018 +
-        turbulenceY * 0.01;
-
-      // Добавляем точку в след
-      p.trail.push({
-        x: p.x,
-        y: p.y,
-        life: 1
-      });
-
-      if (p.trail.length > PETAL_TRAIL_LENGTH) {
-        p.trail.shift();
-      }
-
-      // Постепенно затухает след
-      for (const point of p.trail) {
-        point.life -= 0.045;
-      }
-
-      // Сгорание при касании солнца
-      const dx = p.x - moon.x;
-      const dy = p.y - moon.y;
-      const distance = Math.hypot(dx, dy);
-
-      if (distance < sunRadius + p.size) {
-        createPetalBurn(p.x, p.y);
-
-        Object.assign(p, makePetal());
-        continue;
-      }
-
-      // Возвращение лепестков после выхода за экран
-      if (
-        p.x > W + 50 ||
-        p.x < -60 ||
-        p.y > H + 50 ||
-        p.y < -60
-      ) {
-        Object.assign(p, makePetal());
-
-        if (Math.random() > 0.5) {
-          p.x = -20;
-          p.y = random(0, H);
-        } else {
-          p.x = random(0, W);
-          p.y = -20;
-        }
-      }
-
-      drawPetalTrail(p);
-      drawPetal(p);
-    }
-
-    updateBurns();
   }
 
   // =====================================
@@ -758,27 +450,7 @@
 
     ctx.restore();
 
-    // =====================================
-    // ПАДАЮЩИЕ ЗВЁЗДЫ С ПРИТЯЖЕНИЕМ К КУРСОРУ
-    // =====================================
-
-    const nearestStars = [];
-
-    for (const s of stars) {
-      const dx = mouse.x - s.x;
-      const dy = mouse.y - s.y;
-      const distance = Math.hypot(dx, dy);
-
-      if (distance < 260) {
-        nearestStars.push({ star: s, distance });
-      }
-    }
-
-    nearestStars.sort((a, b) => a.distance - b.distance);
-
-    const attractedStars = new Set(
-      nearestStars.slice(0, 9).map(item => item.star)
-    );
+    // ПАДАЮЩИЕ ЗВЁЗДЫ
 
     for (let i = 0; i < stars.length; i++) {
       const s = stars[i];
@@ -786,18 +458,6 @@
       s.sway += s.swaySpeed;
       s.y += s.vy;
       s.x += s.vx + Math.sin(s.sway) * 0.6;
-
-      // Притяжение девяти ближайших звёзд
-      if (attractedStars.has(s)) {
-        const dx = mouse.x - s.x;
-        const dy = mouse.y - s.y;
-        const distance = Math.hypot(dx, dy) || 1;
-
-        const force = (1 - distance / 260) * 1.15;
-
-        s.x += (dx / distance) * force;
-        s.y += (dy / distance) * force;
-      }
 
       if (s.y > H + 20) {
         stars[i] = makeFallingStar(false);
@@ -842,7 +502,6 @@
 
   // =====================================
   // СОЛНЦЕ С ВРАЩАЮЩИМИСЯ ЛУЧАМИ
-  // ОСТАВЛЕНО ИЗ ТВОЕГО ИСХОДНИКА
   // =====================================
 
   function drawSun() {
@@ -1059,11 +718,8 @@
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    // Оригинальное солнце и его эффекты
+    // Только солнце и его эффекты.
     drawSun();
-
-    // Лепестки поверх фона и солнца
-    updateSakura(performance.now());
   }
 
   // =====================================
@@ -1096,4 +752,3 @@
   requestAnimationFrame(loop);
 
 })();
- 
