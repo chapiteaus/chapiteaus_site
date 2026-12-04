@@ -5,7 +5,6 @@
 
   const canvas = document.createElement("canvas");
   canvas.id = "fx-canvas";
-
   Object.assign(canvas.style, {
     position: "fixed",
     inset: "0",
@@ -18,13 +17,11 @@
   document.body.appendChild(canvas);
 
   const ctx = canvas.getContext("2d");
-
   let width = 0;
   let height = 0;
-  let dpr = 1;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   const mouse = { x: -1000, y: -1000 };
-
   const stars = [];
   const petals = [];
   const burns = [];
@@ -33,23 +30,16 @@
   const PETAL_COUNT = 85;
   const TRAIL_LENGTH = 7;
 
-  let isDay =
-    document.documentElement.dataset.theme === "light";
-
-  const sun = { x: 0, y: 0, radius: 55 };
-  const moon = { x: 0, y: 0 };
+  let isDay = document.documentElement.dataset.theme === "light";
+  let sun = { x: 0, y: 0, radius: 55 };
+  let moon = { x: 0, y: 0 };
 
   const random = (min, max) =>
     Math.random() * (max - min) + min;
 
-  // =====================================
-  // CANVAS
-  // =====================================
-
   function resize() {
     width = window.innerWidth;
     height = window.innerHeight;
-
     dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     canvas.width = width * dpr;
@@ -64,10 +54,7 @@
   function updateSunPosition() {
     sun.x = width * 0.82;
     sun.y = height * 0.2;
-    sun.radius = Math.max(
-      38,
-      Math.min(width, height) * 0.065
-    );
+    sun.radius = Math.max(38, Math.min(width, height) * 0.065);
   }
 
   function updateMoonPosition() {
@@ -88,7 +75,7 @@
   });
 
   // =====================================
-  // ЗВЁЗДЫ
+  // ЗВЁЗДЫ — ОРИГИНАЛЬНЫЙ КОД
   // =====================================
 
   function createStar() {
@@ -112,7 +99,7 @@
     for (const star of stars) {
       const dx = mouse.x - star.x;
       const dy = mouse.y - star.y;
-      const distance = Math.hypot(dx, dy);
+      const distance = Math.sqrt(dx * dx + dy * dy);
 
       if (distance < 260) {
         nearest.push({ star, distance });
@@ -136,8 +123,7 @@
       if (attracted.has(star)) {
         const dx = mouse.x - star.x;
         const dy = mouse.y - star.y;
-        const distance = Math.hypot(dx, dy) || 1;
-
+        const distance = Math.sqrt(dx * dx + dy * dy) || 1;
         const force = (1 - distance / 260) * 0.055;
 
         star.x += (dx / distance) * force * distance;
@@ -149,16 +135,13 @@
 
       ctx.beginPath();
       ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
-
-      ctx.fillStyle =
-        `rgba(255,255,255,${star.alpha * twinkle})`;
-
+      ctx.fillStyle = `rgba(255,255,255,${star.alpha * twinkle})`;
       ctx.fill();
     }
   }
 
   // =====================================
-  // ЛУНА
+  // ЛУНА — ОРИГИНАЛЬНЫЙ КОД
   // =====================================
 
   function drawMoon(time) {
@@ -176,39 +159,29 @@
     ctx.fill();
 
     ctx.save();
-
     ctx.shadowColor = "rgba(220,230,255,0.65)";
     ctx.shadowBlur = 25;
 
     ctx.fillStyle = "#f1f1ff";
-
     ctx.beginPath();
     ctx.arc(moon.x, moon.y, 39, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.globalCompositeOperation = "destination-out";
-
     ctx.beginPath();
-    ctx.arc(
-      moon.x + 17,
-      moon.y - 13,
-      34,
-      0,
-      Math.PI * 2
-    );
+    ctx.arc(moon.x + 17, moon.y - 13, 34, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
     ctx.globalCompositeOperation = "source-over";
 
+    // Лёгкие искры возле луны
     for (let i = 0; i < 4; i++) {
       const angle = time * 0.0003 + i * Math.PI / 2;
-
       const x = moon.x + Math.cos(angle) * 55;
       const y = moon.y + Math.sin(angle) * 55;
 
       ctx.fillStyle = "rgba(220,230,255,0.7)";
-
       ctx.beginPath();
       ctx.arc(x, y, 1.3, 0, Math.PI * 2);
       ctx.fill();
@@ -216,7 +189,7 @@
   }
 
   // =====================================
-  // СОЛНЦЕ
+  // СОЛНЦЕ — ОРИГИНАЛЬНЫЙ КОД
   // =====================================
 
   function drawSun(time) {
@@ -233,13 +206,11 @@
     glow.addColorStop(1, "rgba(255,190,140,0)");
 
     ctx.fillStyle = glow;
-
     ctx.beginPath();
     ctx.arc(sun.x, sun.y, radius * 2.8, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.save();
-
     ctx.shadowColor = "rgba(255,170,100,0.55)";
     ctx.shadowBlur = 30;
 
@@ -257,7 +228,6 @@
     gradient.addColorStop(1, "#ffb77d");
 
     ctx.fillStyle = gradient;
-
     ctx.beginPath();
     ctx.arc(sun.x, sun.y, radius, 0, Math.PI * 2);
     ctx.fill();
@@ -266,7 +236,7 @@
   }
 
   // =====================================
-  // ДНЕВНОЙ ФОН
+  // ПЕРСИКОВЫЙ ФОН — ОРИГИНАЛЬНЫЙ КОД
   // =====================================
 
   function drawDay() {
@@ -302,7 +272,7 @@
       x: random(-50, width + 50),
       y: random(-50, height + 50),
 
-      // Маленькие, как курсор
+      // Размер примерно как курсор
       size: random(2.5, 3.5),
 
       // Начальная скорость
@@ -318,7 +288,7 @@
       windStrength: random(0.5, 1.8),
       waveSpeed: random(0.002, 0.006),
 
-      // Случайные порывы ветра
+      // Индивидуальные порывы ветра
       gustTimer: random(10, 50),
       gustX: random(-1.5, 2.5),
       gustY: random(-1.5, 1.5),
@@ -331,18 +301,20 @@
   }
 
   for (let i = 0; i < PETAL_COUNT; i++) {
-    petals.push(makePetal());
+    const p = makePetal();
+    p.x = random(0, width);
+    p.y = random(0, height);
+    petals.push(p);
   }
 
   // =====================================
-  // БЕЛЫЙ СЛЕД
+  // БЕЛЫЙ TRAIL
   // =====================================
 
   function drawPetalTrail(p) {
     if (p.trail.length < 2) return;
 
     ctx.save();
-
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
 
@@ -367,7 +339,7 @@
   }
 
   // =====================================
-  // РИСОВАНИЕ ЛЕПЕСТКА
+  // МАЛЕНЬКИЙ НЕПРОЗРАЧНЫЙ ЛЕПЕСТОК
   // =====================================
 
   function drawPetal(p) {
@@ -376,12 +348,12 @@
     ctx.translate(p.x, p.y);
     ctx.rotate(p.rotation);
 
+    ctx.globalAlpha = 1;
     ctx.fillStyle = "#ffffff";
     ctx.shadowColor = "rgba(255,255,255,0.65)";
     ctx.shadowBlur = 3;
 
     ctx.beginPath();
-
     ctx.ellipse(
       0,
       0,
@@ -393,7 +365,6 @@
     );
 
     ctx.fill();
-
     ctx.restore();
   }
 
@@ -402,15 +373,15 @@
   // =====================================
 
   function createPetalBurn(x, y) {
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 7; i++) {
       burns.push({
         x,
         y,
-        vx: random(-1.8, 1.8),
-        vy: random(-2.5, 1),
-        size: random(1, 2.5),
+        vx: random(-1.5, 1.5),
+        vy: random(-2.5, 0.5),
+        size: random(1, 3),
         life: 1,
-        decay: random(0.035, 0.065)
+        decay: random(0.025, 0.05)
       });
     }
   }
@@ -433,25 +404,20 @@
       ctx.fillStyle = "#ffcf9d";
 
       ctx.beginPath();
-      ctx.arc(
-        b.x,
-        b.y,
-        b.size * b.life,
-        0,
-        Math.PI * 2
-      );
-
+      ctx.arc(b.x, b.y, b.size * b.life, 0, Math.PI * 2);
       ctx.fill();
+
       ctx.globalAlpha = 1;
     }
   }
 
   // =====================================
-  // ДВИЖЕНИЕ ЛЕПЕСТКОВ
+  // ХАОТИЧНОЕ ДВИЖЕНИЕ ОТ ВЕТРА
   // =====================================
 
   function updateSakura(time) {
-    for (const p of petals) {
+    for (let i = 0; i < petals.length; i++) {
+      const p = petals[i];
 
       // Случайный таймер нового порыва
       p.gustTimer--;
@@ -459,7 +425,7 @@
       if (p.gustTimer <= 0) {
         p.gustTimer = random(8, 45);
 
-        // Каждый порыв имеет случайную силу и направление
+        // Случайная сила и направление порыва
         p.gustX = random(-2.5, 3.5);
         p.gustY = random(-2.5, 2.5);
       }
@@ -471,7 +437,7 @@
       p.vx += (p.gustX - p.windX) * 0.035;
       p.vy += (p.gustY - p.windY) * 0.035;
 
-      // Волнообразная траектория
+      // Волнообразные изгибы траектории
       const waveX =
         Math.sin(time * p.waveSpeed + p.phase) *
         p.windStrength;
@@ -480,7 +446,7 @@
         Math.cos(time * p.waveSpeed * 1.7 + p.windPhase) *
         p.windStrength * 1.5;
 
-      // Дополнительные случайные колебания
+      // Дополнительные порывы
       const gust =
         Math.sin(time * 0.0015 + p.windPhase) * 0.9 +
         Math.sin(time * 0.003 + p.phase) * 0.5;
@@ -492,27 +458,24 @@
       p.vx = Math.max(1.8, Math.min(p.vx, 7));
       p.vy = Math.max(-3.5, Math.min(p.vy, 3.5));
 
-      // Перемещение
+      // Перемещение по кривой
       p.x += p.vx + waveX * 0.5;
       p.y += p.vy + waveY * 0.5;
 
       // Вращение
       p.rotation += p.rotationSpeed + waveX * 0.012;
 
-      // Записываем след
-      p.trail.push({
-        x: p.x,
-        y: p.y
-      });
+      // Сохраняем координаты для следа
+      p.trail.push({ x: p.x, y: p.y });
 
       if (p.trail.length > TRAIL_LENGTH) {
         p.trail.shift();
       }
 
-      // Проверка столкновения с солнцем
+      // Проверяем столкновение с солнцем
       const dx = p.x - sun.x;
       const dy = p.y - sun.y;
-      const distance = Math.hypot(dx, dy);
+      const distance = Math.sqrt(dx * dx + dy * dy);
 
       if (distance < sun.radius + p.size) {
         createPetalBurn(p.x, p.y);
@@ -520,7 +483,7 @@
         continue;
       }
 
-      // Возвращение за границами экрана
+      // Возвращаем лепестки, покинувшие экран
       if (
         p.x > width + 40 ||
         p.x < -60 ||
@@ -546,7 +509,7 @@
   }
 
   // =====================================
-  // ОСНОВНОЙ ЦИКЛ
+  // ОСНОВНОЙ ЦИКЛ — ОРИГИНАЛЬНАЯ ЛОГИКА
   // =====================================
 
   function animate(time) {
@@ -572,18 +535,13 @@
   // =====================================
 
   const observer = new MutationObserver(() => {
-    isDay =
-      document.documentElement.dataset.theme === "light";
+    isDay = document.documentElement.dataset.theme === "light";
   });
 
   observer.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-theme"]
   });
-
-  // =====================================
-  // ЗАПУСК
-  // =====================================
 
   resize();
   requestAnimationFrame(animate);
