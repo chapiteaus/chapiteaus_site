@@ -6,25 +6,32 @@
   const dial = document.getElementById('safe-dial');
 
   let dialRotation = 0;
+  let timerId = null;
 
   function tryOpen() {
     if (input.value.trim().toLowerCase() === PASS) {
       dialRotation += 720;
       dial.style.transform = `rotate(${dialRotation}deg)`;
 
-      msg.textContent = 'открыто';
-      msg.className = 'safe-hint ok';
+      clearTimeout(timerId);
+      msg.textContent = 'ПРОМОКОД: YOUDIDTHAT! — скидка 30%';
+      msg.className = 'safe-hint ok promo';
+      input.value = '';
 
-      setTimeout(() => {
-        window.open('https://t.me/protestantFR', '_blank');
-      }, 800);
+      timerId = setTimeout(() => {
+        msg.textContent = 'заперто';
+        msg.className = 'safe-hint';
+      }, 10000);
     } else {
       msg.textContent = 'неверный код';
       msg.className = 'safe-hint err';
       input.value = '';
+      clearTimeout(timerId);
       setTimeout(() => {
-        msg.textContent = 'заперто';
-        msg.className = 'safe-hint';
+        if (msg.textContent === 'неверный код') {
+          msg.textContent = 'заперто';
+          msg.className = 'safe-hint';
+        }
       }, 1500);
     }
   }
